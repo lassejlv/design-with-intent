@@ -24,7 +24,11 @@ Cut:     what the average version includes that this user does not need
 Assumed: any answer above the brief did not give you
 ```
 
+**Look for evidence first.** In a codebase, answer from what the project already records before assuming anything: the data model and its relations (what links to what), routes and existing screens, analytics or tracking events (what people do most), and support docs, changelogs and issues (what people ask for). Name the source next to the line it supports, such as `How: reassign a task (most frequent event: task.reassigned)`. Only what none of these answers goes in `Assumed`.
+
 Fill all five lines. Every line must be specific enough to read wrong on a different product: "manage their account" fails, "go heads-down for client work and silence pings" passes. Fill `Assumed` instead of leaving a line vague; a vague line is where the average leaks in. Then build on the brief without waiting, unless an assumption would change the whole structure, in which case ask first.
+
+**Small changes.** When the task adds or changes one element on an existing screen (a sort dropdown, a field, a menu item), skip the full brief. Write one line, `Intent: <who uses it, when, and for what>`, run step 2 on that element and its immediate neighbours, and list what you cut. Run step 3 only if the change moves work onto the user or changes how people get around. Write the full brief as soon as the change adds a screen, a flow or a new section.
 
 ## 2. Interrogate every element
 
@@ -34,19 +38,25 @@ For each component, field, label, icon and section you place, name the job it do
 - **Account popover.** Notion shows the email at the top because people run several accounts and need to know which is active. In an app where the login is never in doubt, the email is noise. Fill the popover with what this user actually does there: in a task tracker, set away status, pause notifications, switch workspace.
 - **Context.** The same component holds different things in a coding tool, an interior-design tool and a finance app. Derive the contents from the brief, never from the template.
 
-Done when every element on the screen has a named, product-specific job, and your reply lists what you cut or replaced, each with its one-line reason.
+**Keep the convention when it does the job.** Being familiar is a job too. People bring habits from every other app they use, and a pattern they already know costs nothing to learn. Keep the standard form where recognition is what this user needs: common controls, frequent actions, screens nobody should have to think about. Break a convention only when the brief gives a reason, and name that reason. Being different is never the goal; fitting this user is.
+
+Done when every element on the screen has a named job here (familiarity counts), and your reply lists what you cut or replaced, each with its one-line reason.
 
 ## 3. Check the recurring traps
 
-Generated apps fail in these four places most often. Check every one against the design.
+Generated apps fail in these places most often. The first two apply to every design. The last two apply only when the work includes a first-run flow or the structure of an app; skip them otherwise.
 
-Done when your reply has one line per trap saying what the design does about it, or why it does not apply here.
+Done when your reply has one line per trap that applies, saying what the design does about it.
 
 ### Complexity goes to the builder (Tesler's law)
 
 Complexity is never removed, only moved. Whoever absorbs it, builder or user, is a choice. The old date picker of three dropdowns (month, day, year) was easy to build and slow to use; the modern picker with a calendar plus typed input is harder to build and easy to use. Take the harder build whenever it saves the user effort on a frequent task: parse free text, infer defaults, accept several input styles.
 
-### Onboarding builds, not explains
+### Take a position
+
+The brief produces opinions; ship them. A design that tries to suit everyone defaults back to the average. A position is a choice the brief supports that gives up something the brief says this user does not need. Tally, in the worked example, has no personal inbox: agencies bill by client, so every task belongs to a client project, and people who want an inbox get a private project instead. A position you cannot trace back to the brief is only a quirk, so drop it. Name the position in your reply, with what it gives up.
+
+### Onboarding builds, not explains (first-run flows only)
 
 A carousel of modal slides describing features is the default, and Nielsen Norman Group found users who saw modal onboarding succeed at about the same rate as those who skipped it. Onboarding that works shapes the product around the user:
 
@@ -54,13 +64,9 @@ A carousel of modal slides describing features is the default, and Nielsen Norma
 - Walk them through one meaningful first action, such as creating their first real project.
 - Make it clear every choice can be changed later.
 
-### Navigation follows the data
+### Navigation follows the data (app structure only)
 
-The default app is isolated pages joined by a sidebar, so checking who owns a task's project means three page loads. Model navigation on Wikipedia instead: every entity mentioned (task, project, person, customer) links to itself inline, and hovering shows a preview of its core facts without leaving the page. The user moves along relationships, not back through the sidebar.
-
-### Take a position
-
-The brief produces opinions; ship them. A design that tries to suit everyone defaults back to the average. Apple's Magic Mouse put form over function with its charging port underneath: polarising, and unmistakably deliberate. Prefer a clear choice you can defend from the brief over a safe one nobody chose, and name the position in your reply.
+The default app is isolated pages joined by a sidebar, so checking who owns a task's project means three page loads. Instead, list the relationships this user follows most often (task to project, project to client, person to workload) and make each one a single step from wherever it is mentioned. The form depends on the product and the device: Wikipedia links every entity inline and previews it on hover; a touch app might open a sheet on tap; a dense tool might show the related facts in place so no navigation is needed. Choose the form from the brief, not from this list.
 
 ## Reviewing an existing design
 

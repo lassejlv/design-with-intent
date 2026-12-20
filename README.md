@@ -14,19 +14,27 @@ npx skills add lassejlv/design-with-intent
 
 Tell the agent which screen you're working on, who uses it and what they need to do.
 
-> Use $design-with-intent to design onboarding for a task tracker used by small agencies. A project lead just signed up to get a client project underway with two teammates.
+> Use $design-with-intent to design onboarding for a task tracker used by small agencies. A project lead just signed up to get one client project under control with a few teammates.
 
 Before building, the agent writes a short **intent brief** for each screen or flow.
 
 | Intent brief | First-run onboarding |
 | --- | --- |
-| **Why** | Get a client project organised before the team joins. |
-| **How** | Name the project and add the first few tasks. |
-| **Next** | Invite the two teammates working on it. |
-| **Cut** | The feature tour and the empty dashboard. |
-| **Assumed** | The lead already knows which tasks to add. |
+| **Why** | Just signed up to get one client project under control. |
+| **How** | Create that project and get the first tasks into it. |
+| **Next** | Invite the two or three people working on it. |
+| **Cut** | The feature tour and the empty dashboard landing. |
+| **Assumed** | Most sign-ups arrive with one specific project in mind. |
 
-What if the lead only has a project name? Requiring a task list would block the invitation. Make task entry optional so the team can plan together.
+`Assumed` is the line to check. If most people sign up just to look around, the flow should start somewhere else.
+
+In a codebase, the agent first reads the data model, routes and analytics events, and notes where each answer came from. Only what the project doesn't say ends up in `Assumed`.
+
+## Small changes
+
+> Use $design-with-intent to add a sort dropdown to our task list.
+
+A single element gets one line of intent instead of a full brief, plus a short list of what the agent cut.
 
 ## Review an existing interface
 
